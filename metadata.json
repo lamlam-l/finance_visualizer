@@ -1,0 +1,5 @@
+{
+  "name": "Finance Visualizer",
+  "description": "A personal finance dashboard to visualize income and spending tracks from Excel data.",
+  "requestFramePermissions": []
+}
