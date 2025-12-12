@@ -2,7 +2,7 @@ import React from 'react';
 
 export interface Transaction {
   id?: number;
-  date: string; // ISO string
+  date: string;
   amount: number;
   currency: string;
   wallet: string;
@@ -39,12 +39,10 @@ export interface DashboardMetrics {
   topCategoryName: string;
   topCategoryAmount: number;
   biggestExpense: Transaction | null;
-  // New Surprise Metrics
   savingsRate: number;
   dailyAverageSpend: number;
   runwayMonths: number;
   monthlyAverageSpendYear: number;
-  // New Highlight Metric
   mostFrequentCategoryName: string;
   mostFrequentCategoryCount: number;
 }
@@ -56,12 +54,12 @@ export interface ChartDataPoint {
   income: number;
   expense: number;
   net: number;
-  sortDate: number; // for sorting
+  sortDate: number;
 }
 
 export interface CategoryData {
   name: string;
-  value: number; // absolute amount
+  value: number;
   percentage: number;
   count: number;
 }
@@ -75,6 +73,6 @@ export interface CategoryStatistics {
 }
 
 export interface NetWorthDataPoint {
-  date: number; // timestamp
-  value: number; // total balance
+  date: number;
+  value: number;
 }

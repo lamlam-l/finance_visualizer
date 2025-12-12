@@ -4,9 +4,8 @@ export const calculateDashboardMetrics = (transactions: Transaction[]): Dashboar
   const now = new Date();
   const currentMonth = now.getMonth();
   const currentYear = now.getFullYear();
-  const daysInMonth = now.getDate(); // Days passed so far in the month
+  const daysInMonth = now.getDate();
 
-  // Calculate Last Month
   const lastMonthDate = new Date(currentYear, currentMonth - 1, 1);
   const lastMonthIndex = lastMonthDate.getMonth();
   const lastMonthYear = lastMonthDate.getFullYear();
@@ -17,16 +16,14 @@ export const calculateDashboardMetrics = (transactions: Transaction[]): Dashboar
   let monthExpense = 0;
   let yearIncome = 0;
   let yearExpense = 0;
-  
-  // Metrics for Last Month (for Savings Rate)
+
   let lastMonthIncome = 0;
   let lastMonthExpense = 0;
 
   const categorySpending: Record<string, number> = {};
   const categoryCounts: Record<string, number> = {};
   let biggestExpense: Transaction | null = null;
-  
-  // For average monthly expense calculation (for runway)
+
   let totalExpenseAllTime = 0;
   let firstTransactionDate = now.getTime();
 
@@ -40,12 +37,10 @@ export const calculateDashboardMetrics = (transactions: Transaction[]): Dashboar
     const isThisMonth = isThisYear && date.getMonth() === currentMonth;
     const isLastMonth = date.getFullYear() === lastMonthYear && date.getMonth() === lastMonthIndex;
 
-    // Balance Calculation
     totalBalance += amount;
     const walletName = t.wallet || 'Unspecified';
     walletBalances[walletName] = (walletBalances[walletName] || 0) + amount;
 
-    // Report Metrics
     if (t.excludeFromReport) continue;
 
     if (amount > 0) {
@@ -55,12 +50,11 @@ export const calculateDashboardMetrics = (transactions: Transaction[]): Dashboar
     } else {
       const absAmount = Math.abs(amount);
       totalExpenseAllTime += absAmount;
-      if (isThisMonth) monthExpense += amount; // negative
-      if (isThisYear) yearExpense += amount; // negative
-      if (isLastMonth) lastMonthExpense += amount; // negative
+      if (isThisMonth) monthExpense += amount;
+      if (isThisYear) yearExpense += amount;
+      if (isLastMonth) lastMonthExpense += amount;
     }
 
-    // Category & Spending Analysis (This Month)
     if (isThisMonth && amount < 0) {
       const cat = t.category || 'Uncategorized';
       categorySpending[cat] = (categorySpending[cat] || 0) + Math.abs(amount);
@@ -74,7 +68,7 @@ export const calculateDashboardMetrics = (transactions: Transaction[]): Dashboar
 
   let topCategoryName = 'N/A';
   let topCategoryAmount = 0;
-  
+
   for (const [cat, amt] of Object.entries(categorySpending)) {
     if (amt > topCategoryAmount) {
       topCategoryAmount = amt;
@@ -92,16 +86,13 @@ export const calculateDashboardMetrics = (transactions: Transaction[]): Dashboar
     }
   }
 
-  // Surprise Metrics Calculation
-  // CHANGED: Savings Rate now uses Last Month's data
-  const savingsRate = lastMonthIncome > 0 
-    ? ((lastMonthIncome - Math.abs(lastMonthExpense)) / lastMonthIncome) * 100 
+  const savingsRate = lastMonthIncome > 0
+    ? ((lastMonthIncome - Math.abs(lastMonthExpense)) / lastMonthIncome) * 100
     : 0;
 
   const dailyAverageSpend = Math.abs(monthExpense) / (daysInMonth || 1);
   const monthlyAverageSpendYear = Math.abs(yearExpense) / (currentMonth + 1);
 
-  // Estimate runway based on average monthly expense over all time
   const msPerMonth = 1000 * 60 * 60 * 24 * 30;
   const monthsDiff = Math.max(1, (now.getTime() - firstTransactionDate) / msPerMonth);
   const avgMonthlyExpense = totalExpenseAllTime / monthsDiff;
@@ -130,10 +121,9 @@ export const processChartData = (transactions: Transaction[], filter: TimeFilter
   const now = new Date();
   const currentYear = now.getFullYear();
   const currentMonth = now.getMonth();
-  
+
   const buckets: Record<string, ChartDataPoint> = {};
 
-  // Initialize buckets based on filter
   if (filter === 'this_year') {
     for (let i = 0; i < 12; i++) {
       const d = new Date(currentYear, i, 1);
@@ -148,14 +138,13 @@ export const processChartData = (transactions: Transaction[], filter: TimeFilter
     }
   }
 
-  // Iterate transactions and fill buckets
   transactions.forEach(t => {
     if (t.excludeFromReport) return;
-    
+
     const d = new Date(t.date);
     const year = d.getFullYear();
     const month = d.getMonth();
-    
+
     let key = '';
     let label = '';
     let isValid = false;
@@ -166,7 +155,6 @@ export const processChartData = (transactions: Transaction[], filter: TimeFilter
         isValid = true;
       }
     } else if (filter === '12_months') {
-      // Calculate month difference: (CurrentYear * 12 + CurrentMonth) - (RowYear * 12 + RowMonth)
       const currentMonthIndex = currentYear * 12 + currentMonth;
       const rowMonthIndex = year * 12 + month;
       const diff = currentMonthIndex - rowMonthIndex;
@@ -207,14 +195,14 @@ export const processChartData = (transactions: Transaction[], filter: TimeFilter
 };
 
 export const getCategoryStatistics = (
-  transactions: Transaction[], 
+  transactions: Transaction[],
   filterType: 'month' | 'year' | 'all',
   targetDate: Date
 ): CategoryStatistics => {
   const incomeMap: Record<string, number> = {};
   const expenseMap: Record<string, number> = {};
   const countsMap: Record<string, number> = {};
-  
+
   let totalIncome = 0;
   let totalExpense = 0;
 
@@ -229,8 +217,8 @@ export const getCategoryStatistics = (
     } else if (filterType === 'year') {
       match = tDate.getFullYear() === targetDate.getFullYear();
     } else if (filterType === 'month') {
-      match = tDate.getFullYear() === targetDate.getFullYear() && 
-              tDate.getMonth() === targetDate.getMonth();
+      match = tDate.getFullYear() === targetDate.getFullYear() &&
+        tDate.getMonth() === targetDate.getMonth();
     }
 
     if (match) {
@@ -271,7 +259,6 @@ export const getCategoryStatistics = (
 export const calculateNetWorthHistory = (transactions: Transaction[]): NetWorthDataPoint[] => {
   if (transactions.length === 0) return [];
 
-  // Sort transactions chronologically
   const sorted = [...transactions].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
   let runningBalance = 0;
@@ -279,13 +266,10 @@ export const calculateNetWorthHistory = (transactions: Transaction[]): NetWorthD
 
   sorted.forEach(t => {
     runningBalance += t.amount;
-    // We use the date string YYYY-MM-DD to act as the key
-    // This effectively stores the "Closing Balance" for that day
     const dateKey = new Date(t.date).toISOString().split('T')[0];
     dailyBalanceMap.set(dateKey, runningBalance);
   });
 
-  // Convert map to array and ensure it's sorted
   return Array.from(dailyBalanceMap.entries())
     .map(([dateStr, value]) => ({
       date: new Date(dateStr).getTime(),

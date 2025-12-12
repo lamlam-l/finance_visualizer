@@ -1,11 +1,11 @@
 import React, { useMemo, useState, useRef, useEffect, useCallback } from 'react';
-import { 
-  AreaChart, 
-  Area, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
   ResponsiveContainer,
   ReferenceLine
 } from 'recharts';
@@ -20,14 +20,14 @@ interface NetWorthChartProps {
 }
 
 // Inner component to handle chart logic and rendering
-const InteractiveNetWorthChart = ({ 
-  data, 
+const InteractiveNetWorthChart = ({
+  data,
   height = 300,
   onExpand,
   title,
   subtitle
-}: { 
-  data: any[], 
+}: {
+  data: any[],
   height?: number | string,
   onExpand?: () => void,
   title?: React.ReactNode,
@@ -53,8 +53,8 @@ const InteractiveNetWorthChart = ({
     const markers = [];
     const startYear = new Date(dataMin).getFullYear();
     const endYear = new Date(dataMax).getFullYear();
-    let currentYear = new Date(dataMin).getMonth() === 0 && new Date(dataMin).getDate() === 1 
-      ? startYear 
+    let currentYear = new Date(dataMin).getMonth() === 0 && new Date(dataMin).getDate() === 1
+      ? startYear
       : startYear + 1;
     while (currentYear <= endYear) {
       const date = new Date(currentYear, 0, 1).getTime();
@@ -81,7 +81,7 @@ const InteractiveNetWorthChart = ({
       const ZOOM_SPEED = 0.1;
       const direction = e.deltaY > 0 ? 1 : -1;
       let newRange = range * (1 + direction * ZOOM_SPEED);
-      const minRange = 1000 * 60 * 60 * 24 * 7; 
+      const minRange = 1000 * 60 * 60 * 24 * 7;
       const maxRange = dataMax - dataMin;
       if (newRange < minRange) newRange = minRange;
       if (newRange > maxRange) newRange = maxRange;
@@ -161,7 +161,7 @@ const InteractiveNetWorthChart = ({
 
   return (
     <>
-       <div className="flex items-center justify-between mb-6 pointer-events-none">
+      <div className="flex items-center justify-between mb-6 pointer-events-none">
         <div>
           {title}
           {subtitle}
@@ -170,7 +170,7 @@ const InteractiveNetWorthChart = ({
 
       <div className="absolute top-6 right-6 flex items-center gap-2 z-10">
         {isZoomed && (
-          <button 
+          <button
             onClick={resetZoom}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 text-white text-xs font-medium rounded-lg shadow-sm hover:bg-slate-700 transition-colors animate-in fade-in"
           >
@@ -178,20 +178,20 @@ const InteractiveNetWorthChart = ({
             Reset Zoom
           </button>
         )}
-        
+
         {/* Expand Button */}
         {onExpand && (
-            <button
+          <button
             onClick={onExpand}
             className="p-1.5 bg-slate-100 text-slate-600 rounded-lg transition-all hover:text-brand-600 hover:bg-brand-50 cursor-pointer border border-slate-200"
             title="Expand Chart"
           >
-             <Maximize2 className="w-4 h-4" />
+            <Maximize2 className="w-4 h-4" />
           </button>
         )}
       </div>
 
-      <div 
+      <div
         ref={chartContainerRef}
         onMouseDown={handleMouseDown}
         className={`w-full select-none ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
@@ -204,16 +204,16 @@ const InteractiveNetWorthChart = ({
           >
             <defs>
               <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.3}/>
-                <stop offset="95%" stopColor="#4f46e5" stopOpacity={0}/>
+                <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-            <XAxis 
-              dataKey="date" 
+            <XAxis
+              dataKey="date"
               type="number"
               domain={domain || ['dataMin', 'dataMax']}
-              allowDataOverflow={true} 
+              allowDataOverflow={true}
               tickFormatter={(unixTime) => new Date(unixTime).toLocaleDateString(undefined, { month: 'short', year: '2-digit' })}
               axisLine={false}
               tickLine={false}
@@ -223,28 +223,28 @@ const InteractiveNetWorthChart = ({
             />
             <YAxis hide={true} domain={['auto', 'auto']} />
             {yearMarkers.map((marker) => (
-              <ReferenceLine 
-                key={marker.year} 
-                x={marker.date} 
-                stroke="#cbd5e1" 
+              <ReferenceLine
+                key={marker.year}
+                x={marker.date}
+                stroke="#cbd5e1"
                 strokeDasharray="4 2"
-                label={{ 
-                  value: marker.year.toString(), 
-                  position: 'insideTopLeft', 
-                  fill: '#94a3b8', 
+                label={{
+                  value: marker.year.toString(),
+                  position: 'insideTopLeft',
+                  fill: '#94a3b8',
                   fontSize: 12,
                   fontWeight: 600
-                }} 
+                }}
               />
             ))}
             <Tooltip content={<CustomTooltip />} isAnimationActive={false} />
-            <Area 
-              type="monotone" 
-              dataKey="value" 
-              stroke="#4f46e5" 
+            <Area
+              type="monotone"
+              dataKey="value"
+              stroke="#4f46e5"
               strokeWidth={2}
-              fillOpacity={1} 
-              fill="url(#colorValue)" 
+              fillOpacity={1}
+              fill="url(#colorValue)"
               isAnimationActive={false}
             />
           </AreaChart>
@@ -261,12 +261,12 @@ export const NetWorthChart: React.FC<NetWorthChartProps> = ({ transactions }) =>
   return (
     <>
       <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-brand-200 transition-colors relative">
-        <InteractiveNetWorthChart 
-            data={data} 
-            title={<h3 className="font-bold text-slate-800">Net Worth Evolution</h3>}
-            // Removed subtitle
-            onExpand={() => setIsModalOpen(true)}
-            height={300}
+        <InteractiveNetWorthChart
+          data={data}
+          title={<h3 className="font-bold text-slate-800">Net Worth Evolution</h3>}
+          // Removed subtitle
+          onExpand={() => setIsModalOpen(true)}
+          height={300}
         />
       </div>
 
@@ -276,11 +276,11 @@ export const NetWorthChart: React.FC<NetWorthChartProps> = ({ transactions }) =>
         title="Net Worth Analysis"
         maxWidth="max-w-[95vw]"
       >
-        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 relative h-[65vh] w-full">
-             <InteractiveNetWorthChart 
-                data={data} 
-                height="100%"
-            />
+        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 relative w-full">
+          <InteractiveNetWorthChart
+            data={data}
+            height="100%"
+          />
         </div>
       </Modal>
     </>

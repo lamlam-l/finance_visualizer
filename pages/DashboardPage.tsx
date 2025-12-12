@@ -35,8 +35,7 @@ const DashboardPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Row 1: Net Worth & Highlights */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <NetWorthCard
           totalBalance={metrics.totalBalance}
           walletBalances={metrics.walletBalances}
@@ -50,7 +49,6 @@ const DashboardPage: React.FC = () => {
         />
       </div>
 
-      {/* Row 2: Cashflow & Financial Health (Surprise) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <CashFlowCard
           title={`This month (${new Date().toLocaleString('default', { month: 'long' })})`}
@@ -70,7 +68,6 @@ const DashboardPage: React.FC = () => {
         />
       </div>
 
-      {/* Row 3: Income vs Expense Chart & Category Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
           <IncomeExpenseChart transactions={transactions} />
@@ -80,12 +77,10 @@ const DashboardPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Row 4: Net Worth Evolution */}
       <div className="grid grid-cols-1 gap-6">
         <NetWorthChart transactions={transactions} />
       </div>
 
-      {/* Row 5: Recent Activity Table */}
       <div className="grid grid-cols-1 gap-6">
         <RecentTransactionsTable transactions={transactions} />
       </div>
