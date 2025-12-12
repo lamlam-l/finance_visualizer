@@ -196,11 +196,8 @@ const ImportPage: React.FC = () => {
 
         <div className="pt-4">
           <div className="flex items-center gap-3 mb-4">
-            <div className="p-2 bg-brand-50 rounded-lg text-brand-600">
-              <FileSpreadsheet className="w-5 h-5" />
-            </div>
             <div>
-              <h3 className="font-bold text-slate-900">Excel Format Requirements</h3>
+              <h3 className="text-lg font-bold text-slate-900 mb-1">Excel Format Requirements</h3>
               <p className="text-sm text-slate-500">Your file must include these exact column headers</p>
             </div>
           </div>

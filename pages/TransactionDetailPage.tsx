@@ -3,23 +3,16 @@ import { useParams, useNavigate } from 'react-router-dom';
 import {
     ArrowLeft,
     Calendar,
-    Tag,
-    Wallet,
-    FileText,
-    DollarSign,
-    TrendingUp,
-    TrendingDown,
-    Clock,
-    CheckCircle2,
     XCircle,
+    CheckCircle2,
     Sparkles,
-    CreditCard,
-    Activity,
 } from 'lucide-react';
 import { Transaction } from '../types';
 import { formatCurrency } from '../utils/currency';
 import { getCategoryStyle } from '../utils/categoryStyles';
 import { dbService } from '../services/db';
+import { WalletSVG, TimeSVG, TrendSVG, ReportStatusSVG } from '../assets/TransactionIcons';
+import TransactionBackground from '../components/transactions/TransactionBackground';
 
 const TransactionDetailPage: React.FC = () => {
     const { id } = useParams<{ id: string }>();
@@ -86,225 +79,135 @@ const TransactionDetailPage: React.FC = () => {
     const absAmount = Math.abs(transaction.amount);
 
     return (
-        <div className="space-y-6 pb-8">
+        <div className="">
             {/* Header with Back Button */}
-            <div className="flex items-center justify-between animate-in fade-in slide-in-from-top-4 duration-500">
+            <div className="p-6 md:p-8 flex items-center justify-between">
                 <button
                     onClick={() => navigate('/transactions')}
-                    className="flex items-center gap-2 text-slate-600 hover:text-brand-600 transition-colors group"
+                    className="flex items-center gap-2 text-slate-500 hover:text-brand-600 transition-colors group px-4 py-2 rounded-full hover:bg-brand-50 border border-transparent hover:border-brand-200"
                 >
                     <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                    <span className="font-medium">Back to Transactions</span>
+                    <span className="font-medium">Back</span>
                 </button>
+
+                <div className="text-xs font-medium text-brand-600 bg-brand-50 px-3 py-1.5 rounded-full font-mono border border-brand-200">
+                    ID: #{transaction.id}
+                </div>
             </div>
 
-            {/* Main Transaction Card */}
-            <div className="bg-gradient-to-br from-white to-slate-50 rounded-3xl shadow-lg border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-700">
-                {/* Header Section with Amount */}
-                <div className={`relative p-8 ${isIncome ? 'bg-gradient-to-br from-emerald-50 to-emerald-100/50' : 'bg-gradient-to-br from-slate-50 to-slate-100/50'}`}>
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-white/40 to-transparent rounded-full blur-3xl"></div>
+            <div className="max-w-4xl mx-auto px-6">
+                {/* Hero Section */}
+                <TransactionBackground isIncome={isIncome} />
+                <div className="relative flex flex-col items-center justify-center py-12 md:py-16">
+                    {/* Background Glow */}
 
-                    <div className="relative z-10">
-                        <div className="flex items-start justify-between mb-6">
-                            <div className="flex items-center gap-4">
-                                <div
-                                    className={`p-4 rounded-2xl ${categoryStyle.bgClass} ${categoryStyle.colorClass} shadow-lg border border-black/5 animate-in zoom-in duration-700`}
-                                    style={{ animationDelay: '100ms' }}
-                                >
-                                    <CategoryIcon className="w-10 h-10" />
-                                </div>
-                                <div>
-                                    <h1 className="text-3xl font-bold text-slate-900 mb-1">{transaction.category}</h1>
-                                    <div className="flex items-center gap-2 text-slate-500">
-                                        <Calendar className="w-4 h-4" />
-                                        <span className="font-medium">
-                                            {date.toLocaleDateString(undefined, {
-                                                weekday: 'long',
-                                                year: 'numeric',
-                                                month: 'long',
-                                                day: 'numeric'
-                                            })}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
+                    {/* Category Icon */}
+                    <div
+                        className={`relative z-10 p-6 rounded-3xl mb-8 animate-in zoom-in duration-700 ${categoryStyle.bgClass} ${categoryStyle.colorClass} shadow`}
+                    >
+                        <CategoryIcon className="w-12 h-12" />
+                    </div>
 
-                            {isIncome ? (
-                                <TrendingUp className="w-8 h-8 text-emerald-600 animate-in zoom-in duration-500" style={{ animationDelay: '200ms' }} />
-                            ) : (
-                                <TrendingDown className="w-8 h-8 text-rose-600 animate-in zoom-in duration-500" style={{ animationDelay: '200ms' }} />
-                            )}
+                    {/* Amount */}
+                    <div className="relative z-10 text-center animate-in slide-in-from-bottom-8 duration-700 delay-100">
+                        <div className="flex items-start justify-center gap-2 mb-2">
+                            <span className={`text-5xl md:text-7xl font-bold tracking-tighter ${isIncome ? 'text-emerald-600' : 'text-slate-900'}`}>
+                                {isIncome ? '+' : ''}{formatCurrency(transaction.amount)}
+                            </span>
+                            <span className="text-2xl md:text-3xl font-medium text-slate-400 mt-4">{transaction.currency}</span>
                         </div>
-
-                        {/* Amount Display */}
-                        <div className="animate-in slide-in-from-bottom-4 duration-700" style={{ animationDelay: '300ms' }}>
-                            <p className="text-sm font-medium text-slate-500 mb-2">Transaction Amount</p>
-                            <div className="flex items-baseline gap-2">
-                                <span className={`text-5xl font-bold ${isIncome ? 'text-emerald-600' : 'text-slate-900'}`}>
-                                    {isIncome ? '+' : ''}{formatCurrency(transaction.amount)}
-                                </span>
-                                <span className="text-2xl font-medium text-slate-400">{transaction.currency}</span>
-                            </div>
+                        <h2 className="text-2xl md:text-3xl font-semibold text-brand-700 mb-2">{transaction.category}</h2>
+                        <div className="flex items-center justify-center gap-2 text-slate-500">
+                            <Calendar className="w-4 h-4" />
+                            <span className="font-medium">
+                                {date.toLocaleDateString(undefined, {
+                                    weekday: 'long',
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric'
+                                })}
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                {/* Details Grid */}
-                <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Details Grid - Clean Layout */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 py-12 border-t border-brand-200 border-dashed">
                     {/* Wallet */}
-                    <div className="group animate-in fade-in slide-in-from-left-4 duration-500" style={{ animationDelay: '400ms' }}>
-                        <div className="bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-300 hover:shadow-md transition-all">
-                            <div className="flex items-center gap-3 mb-3">
-                                <div className="p-2.5 rounded-xl bg-blue-100 text-blue-600">
-                                    <Wallet className="w-5 h-5" />
-                                </div>
-                                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Wallet</h3>
-                            </div>
-                            <p className="text-xl font-bold text-slate-900 pl-11">{transaction.wallet}</p>
+                    <div className="flex flex-col items-center text-center space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
+                        <div className="p-2">
+                            <WalletSVG />
+                        </div>
+                        <div>
+                            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Wallet</p>
+                            <p className="text-lg font-bold text-slate-700">{transaction.wallet}</p>
                         </div>
                     </div>
 
-                    {/* Date & Time */}
-                    <div className="group animate-in fade-in slide-in-from-right-4 duration-500" style={{ animationDelay: '450ms' }}>
-                        <div className="bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-300 hover:shadow-md transition-all">
-                            <div className="flex items-center gap-3 mb-3">
-                                <div className="p-2.5 rounded-xl bg-purple-100 text-purple-600">
-                                    <Clock className="w-5 h-5" />
-                                </div>
-                                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Time</h3>
-                            </div>
-                            <p className="text-xl font-bold text-slate-900 pl-11">
+                    {/* Time */}
+                    <div className="flex flex-col items-center text-center space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300">
+                        <div className="p-2">
+                            <TimeSVG />
+                        </div>
+                        <div>
+                            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Time</p>
+                            <p className="text-lg font-bold text-slate-700">
                                 {date.toLocaleTimeString(undefined, {
                                     hour: '2-digit',
-                                    minute: '2-digit',
-                                    second: '2-digit'
+                                    minute: '2-digit'
                                 })}
                             </p>
                         </div>
                     </div>
 
-                    {/* Event */}
-                    <div className="group animate-in fade-in slide-in-from-left-4 duration-500" style={{ animationDelay: '500ms' }}>
-                        <div className="bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-300 hover:shadow-md transition-all">
-                            <div className="flex items-center gap-3 mb-3">
-                                <div className="p-2.5 rounded-xl bg-amber-100 text-amber-600">
-                                    <Sparkles className="w-5 h-5" />
-                                </div>
-                                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Event</h3>
-                            </div>
-                            <p className="text-xl font-bold text-slate-900 pl-11">
-                                {transaction.event || 'No event'}
+                    {/* Type/Status */}
+                    <div className="flex flex-col items-center text-center space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-400">
+                        <div className="p-2">
+                            <TrendSVG isIncome={isIncome} />
+                        </div>
+                        <div>
+                            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Type</p>
+                            <p className={`text-lg font-bold ${isIncome ? 'text-emerald-600' : 'text-slate-900'}`}>
+                                {isIncome ? 'Income' : 'Expense'}
                             </p>
                         </div>
                     </div>
 
-                    {/* Exclude from Report */}
-                    <div className="group animate-in fade-in slide-in-from-right-4 duration-500" style={{ animationDelay: '550ms' }}>
-                        <div className="bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-300 hover:shadow-md transition-all">
-                            <div className="flex items-center gap-3 mb-3">
-                                <div className={`p-2.5 rounded-xl ${transaction.excludeFromReport ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'}`}>
-                                    {transaction.excludeFromReport ? (
-                                        <XCircle className="w-5 h-5" />
-                                    ) : (
-                                        <CheckCircle2 className="w-5 h-5" />
-                                    )}
-                                </div>
-                                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Report Status</h3>
-                            </div>
-                            <p className={`text-xl font-bold pl-11 ${transaction.excludeFromReport ? 'text-rose-600' : 'text-emerald-600'}`}>
+                    {/* Report Status */}
+                    <div className="flex flex-col items-center text-center space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-500">
+                        <div className="p-2">
+                            <ReportStatusSVG isExcluded={transaction.excludeFromReport || false} />
+                        </div>
+                        <div>
+                            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Report</p>
+                            <p className="text-lg font-bold text-slate-700">
                                 {transaction.excludeFromReport ? 'Excluded' : 'Included'}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                {/* Notes Section */}
-                {transaction.note && (
-                    <div className="px-8 pb-8 animate-in fade-in slide-in-from-bottom-4 duration-500" style={{ animationDelay: '600ms' }}>
-                        <div className="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-6 border border-slate-200">
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="p-2.5 rounded-xl bg-slate-100 text-slate-600">
-                                    <FileText className="w-5 h-5" />
-                                </div>
-                                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Notes</h3>
+                {/* Additional Content (Notes & Event) */}
+                {(transaction.note || transaction.event) && (
+                    <div className="max-w-2xl mx-auto space-y-8 py-8 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-700">
+                        {transaction.event && (
+                            <div className="flex items-center justify-center gap-3 text-slate-600">
+                                <Sparkles className="w-5 h-5 text-amber-500" />
+                                <span className="text-lg font-medium">{transaction.event}</span>
                             </div>
-                            <p className="text-base text-slate-700 leading-relaxed pl-11 whitespace-pre-wrap">
-                                {transaction.note}
-                            </p>
-                        </div>
+                        )}
+
+                        {transaction.note && (
+                            <div className="relative">
+                                <div className="absolute -top-4 -left-4 text-6xl text-slate-100 font-serif leading-none">"</div>
+                                <p className="text-xl text-center text-slate-600 italic leading-relaxed px-8">
+                                    {transaction.note}
+                                </p>
+                                <div className="absolute -bottom-8 -right-4 text-6xl text-slate-100 font-serif leading-none rotate-180">"</div>
+                            </div>
+                        )}
                     </div>
                 )}
-
-                {/* Quick Stats Footer */}
-                <div className="px-8 pb-8 grid grid-cols-1 md:grid-cols-3 gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500" style={{ animationDelay: '650ms' }}>
-                    <div className="bg-gradient-to-br from-brand-50 to-brand-100/50 rounded-xl p-4 border border-brand-200">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2 rounded-lg bg-white shadow-sm">
-                                <Tag className="w-4 h-4 text-brand-600" />
-                            </div>
-                            <div>
-                                <p className="text-xs font-medium text-brand-600">Category</p>
-                                <p className="text-sm font-bold text-brand-900">{transaction.category}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className={`rounded-xl p-4 border ${isIncome ? 'bg-gradient-to-br from-emerald-50 to-emerald-100/50 border-emerald-200' : 'bg-gradient-to-br from-slate-50 to-slate-100/50 border-slate-200'}`}>
-                        <div className="flex items-center gap-3">
-                            <div className="p-2 rounded-lg bg-white shadow-sm">
-                                <Activity className="w-4 h-4 text-slate-600" />
-                            </div>
-                            <div>
-                                <p className="text-xs font-medium text-slate-600">Type</p>
-                                <p className={`text-sm font-bold ${isIncome ? 'text-emerald-600' : 'text-slate-900'}`}>
-                                    {isIncome ? 'Income' : 'Expense'}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="bg-gradient-to-br from-indigo-50 to-indigo-100/50 rounded-xl p-4 border border-indigo-200">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2 rounded-lg bg-white shadow-sm">
-                                <CreditCard className="w-4 h-4 text-indigo-600" />
-                            </div>
-                            <div>
-                                <p className="text-xs font-medium text-indigo-600">Currency</p>
-                                <p className="text-sm font-bold text-indigo-900">{transaction.currency}</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Additional Info Card */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 animate-in fade-in slide-in-from-bottom-4 duration-500" style={{ animationDelay: '700ms' }}>
-                <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                    <DollarSign className="w-5 h-5 text-brand-600" />
-                    Transaction Summary
-                </h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div>
-                        <p className="text-xs font-medium text-slate-500 mb-1">Transaction ID</p>
-                        <p className="text-sm font-bold text-slate-900">#{transaction.id || 'N/A'}</p>
-                    </div>
-                    <div>
-                        <p className="text-xs font-medium text-slate-500 mb-1">Amount</p>
-                        <p className="text-sm font-bold text-slate-900">{formatCurrency(absAmount)}</p>
-                    </div>
-                    <div>
-                        <p className="text-xs font-medium text-slate-500 mb-1">Direction</p>
-                        <p className={`text-sm font-bold ${isIncome ? 'text-emerald-600' : 'text-rose-600'}`}>
-                            {isIncome ? 'Incoming' : 'Outgoing'}
-                        </p>
-                    </div>
-                    <div>
-                        <p className="text-xs font-medium text-slate-500 mb-1">Date Added</p>
-                        <p className="text-sm font-bold text-slate-900">
-                            {date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
-                        </p>
-                    </div>
-                </div>
             </div>
         </div>
     );

@@ -84,7 +84,7 @@ export const TransactionFiltersComponent: React.FC<TransactionFiltersProps> = ({
     const showNavigationArrows = filters.timeRangeType === 'monthly' || filters.timeRangeType === 'yearly';
 
     return (
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6 animate-in fade-in slide-in-from-top-4 duration-500">
+        <div className="space-y-6 animate-in fade-in slide-in-from-top-4 duration-500">
             <div className="flex items-center gap-2 text-slate-700">
                 <Filter className="w-5 h-5 text-brand-600" />
                 <h3 className="font-bold text-lg">Filters</h3>

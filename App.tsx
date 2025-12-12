@@ -6,6 +6,9 @@ import ImportPage from './pages/ImportPage';
 import TransactionsPage from './pages/TransactionsPage';
 import TransactionDetailPage from './pages/TransactionDetailPage';
 import ReportsPage from './pages/ReportsPage';
+import IncomeExpenseReport from './pages/reports/IncomeExpenseReport';
+import CategoryReport from './pages/reports/CategoryReport';
+import OtherReport from './pages/reports/OtherReport';
 import SettingsPage from './pages/SettingsPage';
 
 const App: React.FC = () => {
@@ -18,6 +21,9 @@ const App: React.FC = () => {
           <Route path="transactions" element={<TransactionsPage />} />
           <Route path="transactions/:id" element={<TransactionDetailPage />} />
           <Route path="reports" element={<ReportsPage />} />
+          <Route path="reports/income-expense" element={<IncomeExpenseReport />} />
+          <Route path="reports/category" element={<CategoryReport />} />
+          <Route path="reports/other" element={<OtherReport />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

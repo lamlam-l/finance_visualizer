@@ -36,6 +36,7 @@ export const useTransactions = () => {
         key: 'date',
         direction: 'desc',
     });
+    const [isEmpty, setIsEmpty] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(15);
 
@@ -45,6 +46,7 @@ export const useTransactions = () => {
                 setLoading(true);
                 const data = await dbService.getTransactions();
                 setTransactions(data);
+                setIsEmpty(data.length === 0);
             } catch (error) {
                 console.error('Failed to load transactions', error);
             } finally {
@@ -197,5 +199,6 @@ export const useTransactions = () => {
         totalCount: sortedTransactions.length,
         categories,
         wallets,
+        isEmpty,
     };
 };

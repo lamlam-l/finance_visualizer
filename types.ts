@@ -27,6 +27,7 @@ export interface NavigationItem {
   name: string;
   path: string;
   icon: React.ComponentType<any>;
+  children?: NavigationItem[];
 }
 
 export interface DashboardMetrics {

@@ -5,6 +5,7 @@ import { TransactionFiltersComponent } from '../components/transactions/Transact
 import { TransactionsTable } from '../components/transactions/TransactionsTable';
 import { Pagination } from '../components/transactions/Pagination';
 import { formatCurrency } from '../utils/currency';
+import { EmptyDashboard } from '../components/dashboard/EmptyDashboard';
 
 const TransactionsPage: React.FC = () => {
   const {
@@ -23,9 +24,9 @@ const TransactionsPage: React.FC = () => {
     totalCount,
     categories,
     wallets,
+    isEmpty,
   } = useTransactions();
 
-  // Calculate summary statistics for filtered transactions
   const summaryStats = React.useMemo(() => {
     const totalIncome = allTransactions
       .filter(t => t.amount > 0)
@@ -53,9 +54,12 @@ const TransactionsPage: React.FC = () => {
     );
   }
 
+  if (isEmpty) {
+    return <EmptyDashboard />;
+  }
+
   return (
     <div className="space-y-6 pb-8">
-      {/* Header */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Transactions</h1>
@@ -63,10 +67,8 @@ const TransactionsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        {/* Total Count */}
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 hover:border-brand-200 transition-colors animate-in fade-in slide-in-from-top-4 duration-500">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 !mt-2">
+        <div className="p-4 animate-in fade-in slide-in-from-top-4 duration-500">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-slate-100 text-slate-600">
               <List className="w-5 h-5" />
@@ -78,8 +80,8 @@ const TransactionsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Total Income */}
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 hover:border-emerald-200 transition-colors animate-in fade-in slide-in-from-top-4 duration-500" style={{ animationDelay: '50ms' }}>
+
+        <div className="p-4 animate-in fade-in slide-in-from-top-4 duration-500" style={{ animationDelay: '50ms' }}>
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-emerald-100 text-emerald-600">
               <TrendingUp className="w-5 h-5" />
@@ -93,8 +95,7 @@ const TransactionsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Total Expense */}
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 hover:border-rose-200 transition-colors animate-in fade-in slide-in-from-top-4 duration-500" style={{ animationDelay: '100ms' }}>
+        <div className="p-4 animate-in fade-in slide-in-from-top-4 duration-500" style={{ animationDelay: '100ms' }}>
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-rose-100 text-rose-600">
               <TrendingDown className="w-5 h-5" />
@@ -108,8 +109,7 @@ const TransactionsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Net Amount */}
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 hover:border-brand-200 transition-colors animate-in fade-in slide-in-from-top-4 duration-500" style={{ animationDelay: '150ms' }}>
+        <div className="p-4 animate-in fade-in slide-in-from-top-4 duration-500" style={{ animationDelay: '150ms' }}>
           <div className="flex items-center gap-3">
             <div className={`p-2.5 rounded-xl ${summaryStats.netAmount >= 0 ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'}`}>
               <DollarSign className="w-5 h-5" />
@@ -123,11 +123,11 @@ const TransactionsPage: React.FC = () => {
           </div>
         </div>
       </div>
+      <div className="h-px bg-slate-200 !my-2" />
 
-      {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Filters Sidebar */}
-        <div className="lg:col-span-1">
+
+        <div className="lg:col-span-1 lg:pr-2 lg:sticky lg:top-0 lg:self-start">
           <TransactionFiltersComponent
             filters={filters}
             setFilters={setFilters}
@@ -136,7 +136,7 @@ const TransactionsPage: React.FC = () => {
           />
         </div>
 
-        {/* Table and Pagination */}
+
         <div className="lg:col-span-3 space-y-4">
           <TransactionsTable
             transactions={transactions}

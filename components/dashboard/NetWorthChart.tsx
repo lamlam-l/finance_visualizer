@@ -25,13 +25,15 @@ const InteractiveNetWorthChart = ({
   height = 300,
   onExpand,
   title,
-  subtitle
+  subtitle,
+  isInDialog = false
 }: {
   data: any[],
   height?: number | string,
   onExpand?: () => void,
   title?: React.ReactNode,
-  subtitle?: React.ReactNode
+  subtitle?: React.ReactNode,
+  isInDialog?: boolean
 }) => {
   const chartContainerRef = useRef<HTMLDivElement>(null);
   const [domain, setDomain] = useState<[number, number] | null>(null);
@@ -208,7 +210,12 @@ const InteractiveNetWorthChart = ({
                 <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+            <CartesianGrid 
+              strokeDasharray="3 3" 
+              vertical={false} 
+              stroke="#e2e8f0" 
+              strokeWidth={0.5}
+            />
             <XAxis
               dataKey="date"
               type="number"
@@ -220,8 +227,22 @@ const InteractiveNetWorthChart = ({
               tick={{ fill: '#64748b', fontSize: 12 }}
               dy={10}
               minTickGap={50}
+              strokeWidth={0.5}
             />
-            <YAxis hide={true} domain={['auto', 'auto']} />
+            <YAxis
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: '#64748b', fontSize: 11 }}
+              tickFormatter={(value) => {
+                if (Math.abs(value) >= 1000000000) return `${(value / 1000000000).toFixed(1)}B`;
+                if (Math.abs(value) >= 1000000) return `${(value / 1000000).toFixed(1)}M`;
+                if (Math.abs(value) >= 1000) return `${(value / 1000).toFixed(0)}k`;
+                return value;
+              }}
+              width={45}
+              domain={['auto', 'auto']}
+              tickCount={isInDialog ? 12 : 6}
+            />
             {yearMarkers.map((marker) => (
               <ReferenceLine
                 key={marker.year}
@@ -276,10 +297,11 @@ export const NetWorthChart: React.FC<NetWorthChartProps> = ({ transactions }) =>
         title="Net Worth Analysis"
         maxWidth="max-w-[95vw]"
       >
-        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 relative w-full">
+        <div className="relative w-full">
           <InteractiveNetWorthChart
             data={data}
-            height="100%"
+            height="65vh"
+            isInDialog={true}
           />
         </div>
       </Modal>

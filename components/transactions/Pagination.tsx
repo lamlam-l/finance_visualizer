@@ -73,7 +73,7 @@ export const Pagination: React.FC<PaginationProps> = ({
     const pageNumbers = getPageNumbers();
 
     return (
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="p-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 {/* Items per page selector */}
                 <div className="flex items-center gap-3">
@@ -84,8 +84,8 @@ export const Pagination: React.FC<PaginationProps> = ({
                                 key={count}
                                 onClick={() => setItemsPerPage(count)}
                                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${itemsPerPage === count
-                                        ? 'bg-brand-600 text-white shadow-md shadow-brand-200'
-                                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                    ? 'bg-brand-600 text-white shadow-md shadow-brand-200'
+                                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                                     }`}
                             >
                                 {count}
@@ -139,8 +139,8 @@ export const Pagination: React.FC<PaginationProps> = ({
                                     key={page}
                                     onClick={() => setCurrentPage(page as number)}
                                     className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${currentPage === page
-                                            ? 'bg-brand-600 text-white shadow-md shadow-brand-200'
-                                            : 'hover:bg-slate-100 text-slate-600'
+                                        ? 'bg-brand-600 text-white shadow-md shadow-brand-200'
+                                        : 'hover:bg-slate-100 text-slate-600'
                                         }`}
                                 >
                                     {page}
