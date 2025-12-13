@@ -24,6 +24,7 @@ const navItems: NavigationItem[] = [
     children: [
       { name: 'Income & Expense', path: '/reports/income-expense', icon: TrendingUp },
       { name: 'Categories', path: '/reports/category', icon: BarChart3 },
+      { name: 'Wallet Report', path: '/reports/wallet', icon: Wallet },
       { name: 'Other', path: '/reports/other', icon: LayoutGrid },
     ]
   },
@@ -92,7 +93,7 @@ const Layout: React.FC = () => {
       <Sidebar />
       <main className="flex-1 flex flex-col overflow-hidden relative">
         <div className="flex-1 overflow-auto p-8">
-          <div className="max-w-7xl mx-auto space-y-8">
+          <div className="max-w-5xl mx-auto space-y-8">
             <Outlet />
           </div>
         </div>

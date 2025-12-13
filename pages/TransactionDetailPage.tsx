@@ -80,7 +80,6 @@ const TransactionDetailPage: React.FC = () => {
 
     return (
         <div className="">
-            {/* Header with Back Button */}
             <div className="p-6 md:p-8 flex items-center justify-between">
                 <button
                     onClick={() => navigate('/transactions')}
@@ -96,19 +95,14 @@ const TransactionDetailPage: React.FC = () => {
             </div>
 
             <div className="max-w-4xl mx-auto px-6">
-                {/* Hero Section */}
                 <TransactionBackground isIncome={isIncome} />
                 <div className="relative flex flex-col items-center justify-center py-12 md:py-16">
-                    {/* Background Glow */}
-
-                    {/* Category Icon */}
                     <div
                         className={`relative z-10 p-6 rounded-3xl mb-8 animate-in zoom-in duration-700 ${categoryStyle.bgClass} ${categoryStyle.colorClass} shadow`}
                     >
                         <CategoryIcon className="w-12 h-12" />
                     </div>
 
-                    {/* Amount */}
                     <div className="relative z-10 text-center animate-in slide-in-from-bottom-8 duration-700 delay-100">
                         <div className="flex items-start justify-center gap-2 mb-2">
                             <span className={`text-5xl md:text-7xl font-bold tracking-tighter ${isIncome ? 'text-emerald-600' : 'text-slate-900'}`}>
@@ -131,9 +125,7 @@ const TransactionDetailPage: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Details Grid - Clean Layout */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 py-12 border-t border-brand-200 border-dashed">
-                    {/* Wallet */}
                     <div className="flex flex-col items-center text-center space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
                         <div className="p-2">
                             <WalletSVG />
@@ -144,7 +136,6 @@ const TransactionDetailPage: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* Time */}
                     <div className="flex flex-col items-center text-center space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300">
                         <div className="p-2">
                             <TimeSVG />
@@ -160,7 +151,6 @@ const TransactionDetailPage: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* Type/Status */}
                     <div className="flex flex-col items-center text-center space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-400">
                         <div className="p-2">
                             <TrendSVG isIncome={isIncome} />
@@ -173,7 +163,6 @@ const TransactionDetailPage: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* Report Status */}
                     <div className="flex flex-col items-center text-center space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-500">
                         <div className="p-2">
                             <ReportStatusSVG isExcluded={transaction.excludeFromReport || false} />
@@ -187,7 +176,6 @@ const TransactionDetailPage: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Additional Content (Notes & Event) */}
                 {(transaction.note || transaction.event) && (
                     <div className="max-w-2xl mx-auto space-y-8 py-8 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-700">
                         {transaction.event && (

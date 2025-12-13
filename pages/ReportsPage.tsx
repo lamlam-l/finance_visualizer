@@ -3,12 +3,11 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTransactions } from '../hooks/useTransactions';
 import {
-    PiggyBank,
     TrendingUp,
     LayoutGrid,
     FileText,
     PieChart as PieChartIcon,
-    BarChart3
+    Wallet
 } from 'lucide-react';
 
 const ReportsPage: React.FC = () => {
@@ -59,6 +58,13 @@ const ReportsPage: React.FC = () => {
             path: '/reports/category'
         },
         {
+            title: 'Wallet Report',
+            description: 'Detailed analysis of specific wallet performance and history.',
+            icon: Wallet,
+            color: 'bg-indigo-500',
+            path: '/reports/wallet'
+        },
+        {
             title: 'Other Reports',
             description: 'Explore additional insights and miscellaneous financial metrics.',
             icon: LayoutGrid,
@@ -74,26 +80,26 @@ const ReportsPage: React.FC = () => {
                 <p className="text-slate-500">Deep dive into your financial data</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {reports.map((report) => (
                     <div
                         key={report.path}
                         onClick={() => navigate(report.path)}
-                        className="group relative bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden"
+                        className="group relative bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden aspect-square flex flex-col items-center justify-center text-center"
                     >
-                        <div className={`absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-40 transition-opacity`}>
-                            <report.icon className={`w-32 h-32 ${report.color.replace('bg-', 'text-')}`} />
+                        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5 group-hover:opacity-20 transition-all duration-500 scale-150 group-hover:scale-[2] pointer-events-none`}>
+                            <report.icon className={`w-48 h-48 ${report.color.replace('bg-', 'text-')}`} />
                         </div>
 
-                        <div className="p-6 relative z-10">
-                            <div className={`w-12 h-12 rounded-lg ${report.color} flex items-center justify-center mb-4 shadow-lg`}>
-                                <report.icon className="w-6 h-6 text-white" />
+                        <div className="p-6 relative z-10 flex flex-col items-center">
+                            <div className={`w-16 h-16 rounded-2xl ${report.color} flex items-center justify-center mb-6 shadow-lg transform group-hover:scale-110 transition-transform duration-300`}>
+                                <report.icon className="w-8 h-8 text-white" />
                             </div>
 
-                            <h3 className="text-lg font-bold text-slate-800 mb-2 group-hover:text-brand-600 transition-colors">
+                            <h3 className="text-2xl font-bold text-slate-800 mb-3 group-hover:text-brand-600 transition-colors">
                                 {report.title}
                             </h3>
-                            <p className="text-slate-500 text-sm">
+                            <p className="text-slate-500 max-w-xs">
                                 {report.description}
                             </p>
                         </div>

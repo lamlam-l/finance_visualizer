@@ -1,5 +1,4 @@
 import React from 'react';
-import { Calendar, TrendingUp, TrendingDown } from 'lucide-react';
 import { formatCurrency } from '../../utils/currency';
 
 interface CashFlowCardProps {
@@ -10,10 +9,10 @@ interface CashFlowCardProps {
 }
 
 export const CashFlowCard: React.FC<CashFlowCardProps> = ({ title, subtitle, income, expense }) => {
-  const netFlow = income + expense; // expense is negative
+  const netFlow = income + expense;
   const expenseAbs = Math.abs(expense);
   const expensePercentage = income > 0 ? Math.min((expenseAbs / income) * 100, 100) : 0;
-  
+
   return (
     <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-brand-200 transition-colors">
       <div className="flex items-center justify-between mb-6">
@@ -26,7 +25,7 @@ export const CashFlowCard: React.FC<CashFlowCardProps> = ({ title, subtitle, inc
           </span>
         )}
       </div>
-      
+
       <div className="space-y-6">
         <div>
           <div className="flex justify-between text-sm mb-2">
@@ -50,8 +49,8 @@ export const CashFlowCard: React.FC<CashFlowCardProps> = ({ title, subtitle, inc
             <span className="font-semibold text-rose-600">{formatCurrency(expense)}</span>
           </div>
           <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div 
-              className="h-full bg-rose-500 rounded-full" 
+            <div
+              className="h-full bg-rose-500 rounded-full"
               style={{ width: income > 0 ? `${expensePercentage}%` : '0%' }}
             ></div>
           </div>

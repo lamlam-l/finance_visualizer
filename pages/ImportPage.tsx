@@ -61,7 +61,6 @@ const ImportPage: React.FC = () => {
       return;
     }
     setFile(selectedFile);
-    // Automatically process the file
     processFile(selectedFile);
   };
 
