@@ -9,9 +9,9 @@ import {
     ResponsiveContainer
 } from 'recharts';
 import { Maximize2, TrendingUp, TrendingDown } from 'lucide-react';
-import { formatCurrency } from '../../utils/currency';
+import { formatCurrency } from '../../../utils/currency';
 import { ReportChartData } from './IncomeExpenseReportChart';
-import Modal from '../Modal';
+import Modal from '../../Modal';
 
 interface CumulativeWealthTableProps {
     data: ReportChartData[];

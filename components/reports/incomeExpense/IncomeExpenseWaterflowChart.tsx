@@ -9,9 +9,9 @@ import {
     ResponsiveContainer
 } from 'recharts';
 import { Maximize2 } from 'lucide-react';
-import { formatCurrency } from '../../utils/currency';
+import { formatCurrency } from '../../../utils/currency';
 import { ReportChartData } from './IncomeExpenseReportChart';
-import Modal from '../Modal';
+import Modal from '../../Modal';
 
 interface IncomeExpenseWaterflowChartProps {
     data: ReportChartData[];

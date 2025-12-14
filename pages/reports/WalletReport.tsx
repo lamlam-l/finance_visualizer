@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import ReportNavigation from '../../components/reports/ReportNavigation';
+import ReportNavigation from '../../components/reports/incomeExpense/ReportNavigation';
 import { useTransactions } from '../../hooks/useTransactions';
 import WalletReportHeader from '../../components/reports/wallet/WalletReportHeader';
 import WalletReportEmptyState from '../../components/reports/wallet/WalletReportEmptyState';
@@ -85,18 +85,20 @@ const WalletReport: React.FC = () => {
 
     return (
         <div className="space-y-6 animate-fade-in pb-8">
-            <div
-                className="flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer w-fit"
-                onClick={() => navigate('/reports')}
-            >
-                <ArrowLeft className="w-4 h-4" />
-                <span className="font-medium">Back to Reports</span>
+            <div className="sticky -top-8 z-50 bg-slate-50/90 backdrop-blur-sm  border-b border-slate-200/50 p-4">
+                <div
+                    className="flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer w-fit mb-4"
+                    onClick={() => navigate('/reports')}
+                >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span className="font-medium">Back to Reports</span>
+                </div>
+                <WalletReportHeader
+                    wallets={wallets}
+                    selectedWallet={filters.selectedWallet}
+                    onWalletChange={(wallet) => setFilters(prev => ({ ...prev, selectedWallet: wallet }))}
+                />
             </div>
-            <WalletReportHeader
-                wallets={wallets}
-                selectedWallet={filters.selectedWallet}
-                onWalletChange={(wallet) => setFilters(prev => ({ ...prev, selectedWallet: wallet }))}
-            />
 
             {!stats ? (
                 <WalletReportEmptyState />

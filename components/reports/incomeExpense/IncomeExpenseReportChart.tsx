@@ -9,8 +9,8 @@ import {
     ResponsiveContainer
 } from 'recharts';
 import { Maximize2 } from 'lucide-react';
-import { formatCurrency } from '../../utils/currency';
-import Modal from '../Modal';
+import { formatCurrency } from '../../../utils/currency';
+import Modal from '../../Modal';
 
 export interface ReportChartData {
     label: string;

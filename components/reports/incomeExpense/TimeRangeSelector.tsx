@@ -40,7 +40,7 @@ export const TimeRangeSelector: React.FC<TimeRangeSelectorProps> = ({ value, onC
     };
 
     return (
-        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center rounded-xl mb-6">
+        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center rounded-xl">
 
             <div className="flex items-center gap-2">
                 <span className="text-slate-500 text-sm font-medium">View by:</span>

@@ -1,16 +1,19 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { useTransactions } from '../../hooks/useTransactions';
-import { TimeRangeSelector, TimeRangeConfig } from '../../components/reports/TimeRangeSelector';
-import { IncomeExpenseReportChart } from '../../components/reports/IncomeExpenseReportChart';
-import { IncomeExpenseDifferenceChart } from '../../components/reports/IncomeExpenseDifferenceChart';
-import { IncomeExpenseHeader } from '../../components/reports/IncomeExpenseHeader';
-import { IncomeExpenseWaterflowChart } from '../../components/reports/IncomeExpenseWaterflowChart';
-import { CumulativeWealthTable } from '../../components/reports/CumulativeWealthTable';
-import { IncomeExpenseBreakdownTable } from '../../components/reports/IncomeExpenseBreakdownTable';
+import { TimeRangeSelector, TimeRangeConfig } from '../../components/reports/incomeExpense/TimeRangeSelector';
+import { IncomeExpenseReportChart } from '../../components/reports/incomeExpense/IncomeExpenseReportChart';
+import { IncomeExpenseDifferenceChart } from '../../components/reports/incomeExpense/IncomeExpenseDifferenceChart';
+import { IncomeExpenseHeader } from '../../components/reports/incomeExpense/IncomeExpenseHeader';
+import { IncomeExpenseWaterflowChart } from '../../components/reports/incomeExpense/IncomeExpenseWaterflowChart';
+import { CumulativeWealthTable } from '../../components/reports/incomeExpense/CumulativeWealthTable';
+import { IncomeExpenseBreakdownTable } from '../../components/reports/incomeExpense/IncomeExpenseBreakdownTable';
 import { processReportData } from '../../services/reportUtils';
-import ReportNavigation from '../../components/reports/ReportNavigation';
+import ReportNavigation from '../../components/reports/incomeExpense/ReportNavigation';
 
 const IncomeExpenseReport: React.FC = () => {
+    const navigate = useNavigate();
     const { allTransactions, loading, setFilters } = useTransactions();
     const [config, setConfig] = useState<TimeRangeConfig>({
         mode: 'month',
@@ -43,11 +46,26 @@ const IncomeExpenseReport: React.FC = () => {
 
     return (
         <div className="max-w-7xl mx-auto space-y-8 pb-8">
-            <div>
-                <h2 className="text-2xl font-bold text-slate-800">Income & Expense Report</h2>
-            </div>
+            <div className="sticky -top-8 z-50 bg-slate-50/90 backdrop-blur-sm  border-b border-slate-200/50 p-4">
+                <div
+                    className="flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer w-fit mb-4"
+                    onClick={() => navigate('/reports')}
+                >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span className="font-medium">Back to Reports</span>
+                </div>
 
-            <TimeRangeSelector value={config} onChange={setConfig} />
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 flex-wrap">
+                    <div>
+                        <h1 className="text-4xl font-black text-slate-900 tracking-tight">
+                            Income & Expense
+                        </h1>
+                    </div>
+                    <div className="flex-shrink-0">
+                        <TimeRangeSelector value={config} onChange={setConfig} />
+                    </div>
+                </div>
+            </div>
             <IncomeExpenseHeader data={chartData} />
             <IncomeExpenseReportChart data={chartData} />
             <IncomeExpenseDifferenceChart data={chartData} />

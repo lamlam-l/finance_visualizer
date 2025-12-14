@@ -9,27 +9,27 @@ interface WalletReportHeaderProps {
 
 const WalletReportHeader: React.FC<WalletReportHeaderProps> = ({ wallets, selectedWallet, onWalletChange }) => {
     return (
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 flex-wrap">
             <div>
                 <h1 className="text-4xl font-black text-slate-900 tracking-tight">
                     Wallet Report
                 </h1>
-                <p className="text-slate-500 mt-2 font-medium">Deep dive into your wallet history</p>
             </div>
 
-            <div className="relative group">
-                <div className="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-500">
-                    <ChevronDown className="w-5 h-5 group-hover:text-indigo-600 transition-colors" />
+            <div className="flex items-center gap-2">
+                <span className="text-slate-500 text-sm font-medium">Wallet:</span>
+                <div className="relative group">
+                    <select
+                        value={selectedWallet}
+                        onChange={(e) => onWalletChange(e.target.value)}
+                        className="appearance-none bg-slate-100 border border-slate-200 text-slate-700 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full px-3 py-1.5 pr-8 cursor-pointer hover:bg-slate-50 transition-colors min-w-[180px]"
+                    >
+                        {wallets.map(w => (
+                            <option key={w} value={w}>{w}</option>
+                        ))}
+                    </select>
+                    <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
                 </div>
-                <select
-                    value={selectedWallet}
-                    onChange={(e) => onWalletChange(e.target.value)}
-                    className="appearance-none bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-300 text-slate-800 text-lg font-bold py-3 pl-5 pr-12 rounded-2xl focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all cursor-pointer shadow-sm hover:shadow-md min-w-[240px]"
-                >
-                    {wallets.map(w => (
-                        <option key={w} value={w}>{w}</option>
-                    ))}
-                </select>
             </div>
         </div>
     );

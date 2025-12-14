@@ -1,6 +1,6 @@
 import { Transaction } from '../types';
-import { ReportChartData } from '../components/reports/IncomeExpenseReportChart';
-import { TimeRangeConfig } from '../components/reports/TimeRangeSelector';
+import { ReportChartData } from '../components/reports/incomeExpense/IncomeExpenseReportChart';
+import { TimeRangeConfig } from '../components/reports/incomeExpense/TimeRangeSelector';
 
 // Logic for processing report data for Income & Expense Report
 export const processReportData = (transactions: Transaction[], config: TimeRangeConfig): ReportChartData[] => {

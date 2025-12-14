@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { formatCurrency } from '../../utils/currency';
+import { formatCurrency } from '../../../utils/currency';
 import { TrendingUp, TrendingDown, Wallet, Activity, ArrowRight, DollarSign } from 'lucide-react';
 
 interface ReportChartData {
