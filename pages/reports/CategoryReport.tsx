@@ -32,7 +32,7 @@ const CategoryReport: React.FC = () => {
     const [selectedDateForChart, setSelectedDateForChart] = useState(new Date());
     const [isPending, startTransition] = useTransition();
     const [customRange, setCustomRange] = useState<{ start: string; end: string }>({
-        start: new Date().toISOString().slice(0, 7), // YYYY-MM
+        start: new Date().toISOString().slice(0, 7),
         end: new Date().toISOString().slice(0, 7)
     });
 
@@ -69,19 +69,19 @@ const CategoryReport: React.FC = () => {
         customRange
     });
 
-    // Generate consistent colors for all categories
+
     const { getColorArray, getCategoryColor } = useCategoryColors(
         processedData.income,
         processedData.expense
     );
 
-    // Get color arrays for each type
+
     const incomeColors = getColorArray(processedData.chartIncome, 'income');
     const expenseColors = getColorArray(processedData.chartExpense, 'expense');
     const allExpenseColors = getColorArray(processedData.expense, 'expense');
     const allIncomeColors = getColorArray(processedData.income, 'income');
 
-    // Generate colors for trend categories (maintaining consistency)
+
     const trendColors = processedData.trendCategories.map(categoryName =>
         getCategoryColor(categoryName, 'expense')
     );
@@ -111,9 +111,9 @@ const CategoryReport: React.FC = () => {
                 />
             </div>
 
-            {/* Content Section - Direct on background */}
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Income Section */}
+
                 <div className="space-y-6">
                     <div className="flex items-center gap-3 mb-2">
                         <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600">
@@ -140,7 +140,7 @@ const CategoryReport: React.FC = () => {
                     />
                 </div>
 
-                {/* Expense Section */}
+
                 <div className="space-y-6">
                     <div className="flex items-center gap-3 mb-2">
                         <div className="p-2 bg-rose-100 rounded-lg text-rose-600">

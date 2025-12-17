@@ -12,7 +12,7 @@ export interface TransactionFilters {
     customEndDate?: string;
     categoryFilterType: CategoryFilterType;
     selectedCategories: string[];
-    selectedWallet: string;
+    selectedWallet: string | string[];
     showExcludedTransactions: boolean;
 }
 
@@ -120,12 +120,18 @@ export const useTransactions = () => {
                 }
             }
 
-            // Wallet filter
-            if (filters.selectedWallet !== 'all' && transaction.wallet !== filters.selectedWallet) {
+
+            if (Array.isArray(filters.selectedWallet)) {
+                if (filters.selectedWallet.length > 0 &&
+                    !filters.selectedWallet.includes('all') &&
+                    !filters.selectedWallet.includes(transaction.wallet)) {
+                    return false;
+                }
+            } else if (filters.selectedWallet !== 'all' && transaction.wallet !== filters.selectedWallet) {
                 return false;
             }
 
-            // Excluded transactions filter
+
             if (!filters.showExcludedTransactions && transaction.excludeFromReport) {
                 return false;
             }
@@ -134,7 +140,7 @@ export const useTransactions = () => {
         });
     }, [transactions, filters]);
 
-    // Sort filtered transactions
+
     const sortedTransactions = useMemo(() => {
         if (!sortConfig.key) return filteredTransactions;
 
@@ -142,21 +148,21 @@ export const useTransactions = () => {
             const aValue = a[sortConfig.key!];
             const bValue = b[sortConfig.key!];
 
-            // Handle date sorting
+
             if (sortConfig.key === 'date') {
                 const aDate = new Date(aValue as string).getTime();
                 const bDate = new Date(bValue as string).getTime();
                 return sortConfig.direction === 'asc' ? aDate - bDate : bDate - aDate;
             }
 
-            // Handle numeric sorting
+
             if (sortConfig.key === 'amount') {
                 return sortConfig.direction === 'asc'
                     ? (aValue as number) - (bValue as number)
                     : (bValue as number) - (aValue as number);
             }
 
-            // Handle string sorting
+
             const aString = String(aValue).toLowerCase();
             const bString = String(bValue).toLowerCase();
 
@@ -170,7 +176,7 @@ export const useTransactions = () => {
         });
     }, [filteredTransactions, sortConfig]);
 
-    // Paginate sorted transactions
+
     const paginatedTransactions = useMemo(() => {
         const startIndex = (currentPage - 1) * itemsPerPage;
         const endIndex = startIndex + itemsPerPage;

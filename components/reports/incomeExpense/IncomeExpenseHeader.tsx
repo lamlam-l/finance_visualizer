@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { formatCurrency } from '../../../utils/currency';
-import { TrendingUp, TrendingDown, Wallet, Activity, ArrowRight, DollarSign } from 'lucide-react';
+import { TrendingUp, TrendingDown, Wallet, DollarSign } from 'lucide-react';
 
 interface ReportChartData {
     label: string;
@@ -40,6 +40,25 @@ export const IncomeExpenseHeader: React.FC<IncomeExpenseHeaderProps> = ({ data }
     const avgIncome = data.length > 0 ? totals.income / data.length : 0;
     const avgExpense = data.length > 0 ? totals.expense / data.length : 0;
 
+    const { medianIncome, medianExpense, maxNet } = useMemo(() => {
+        if (data.length === 0) return { medianIncome: 0, medianExpense: 0, maxNet: 0 };
+
+        const incomes = [...data].map(d => d.income).sort((a, b) => a - b);
+        const expenses = [...data].map(d => d.expense).sort((a, b) => a - b);
+        const nets = data.map(d => d.net);
+
+        const mid = Math.floor(data.length / 2);
+        const medIncome = data.length % 2 !== 0 ? incomes[mid] : (incomes[mid - 1] + incomes[mid]) / 2;
+        const medExpense = data.length % 2 !== 0 ? expenses[mid] : (expenses[mid - 1] + expenses[mid]) / 2;
+        const best = Math.max(...nets);
+
+        return {
+            medianIncome: medIncome,
+            medianExpense: medExpense,
+            maxNet: best
+        };
+    }, [data]);
+
     return (
         <div className="w-full mb-8 relative font-sans bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden">
             <div className="relative h-48 w-full flex">
@@ -69,9 +88,6 @@ export const IncomeExpenseHeader: React.FC<IncomeExpenseHeaderProps> = ({ data }
                         <div className="text-2xl md:text-3xl font-black tracking-tight text-white mb-2 drop-shadow-md">
                             {formatCurrency(totals.income)}
                         </div>
-                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-800/20 backdrop-blur-sm rounded-full text-xs font-medium text-emerald-50 border border-emerald-500/30">
-                            <span>avg. {formatCurrency(avgIncome)} / period</span>
-                        </div>
                     </div>
                 </div>
 
@@ -99,9 +115,6 @@ export const IncomeExpenseHeader: React.FC<IncomeExpenseHeaderProps> = ({ data }
                         </div>
                         <div className="text-2xl md:text-3xl font-black tracking-tight text-white mb-2 drop-shadow-md">
                             {formatCurrency(totals.expense)}
-                        </div>
-                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-rose-900/20 backdrop-blur-sm rounded-full text-xs font-medium text-rose-50 border border-rose-500/30">
-                            <span>avg. {formatCurrency(avgExpense)} / period</span>
                         </div>
                     </div>
                 </div>
@@ -132,19 +145,6 @@ export const IncomeExpenseHeader: React.FC<IncomeExpenseHeaderProps> = ({ data }
                                     {totals.net > 0 && '+'}
                                     {formatCurrency(totals.net)}
                                 </div>
-                                <div className={`text-xs font-bold mt-1 flex items-center gap-1 ${isPositive ? 'text-emerald-600' : 'text-rose-600'}`}>
-                                    {isPositive ? (
-                                        <>
-                                            <span className="bg-emerald-100 px-1.5 py-0.5 rounded text-[10px]">{savingsRate.toFixed(1)}% Saved</span>
-                                            <span>Great job! 🎉</span>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <span className="bg-rose-100 px-1.5 py-0.5 rounded text-[10px]">Overspent</span>
-                                            <span>Careful! 💸</span>
-                                        </>
-                                    )}
-                                </div>
                             </div>
                         </div>
 
@@ -168,12 +168,12 @@ export const IncomeExpenseHeader: React.FC<IncomeExpenseHeaderProps> = ({ data }
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100 border-t border-slate-100">
                 <div className="p-6 flex items-center justify-between group hover:bg-slate-50 transition-colors">
                     <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-500">
-                            <Activity className="w-5 h-5" />
+                        <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-500">
+                            <TrendingUp className="w-5 h-5" />
                         </div>
                         <div>
-                            <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Turnover</div>
-                            <div className="text-lg font-bold text-slate-700">{formatCurrency(totalVolume)}</div>
+                            <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Avg. Income</div>
+                            <div className="text-lg font-bold text-slate-700">{formatCurrency(avgIncome)} <span className="text-xs font-normal text-slate-400">/ period</span></div>
                         </div>
                     </div>
                 </div>
@@ -196,17 +196,55 @@ export const IncomeExpenseHeader: React.FC<IncomeExpenseHeaderProps> = ({ data }
                     </div>
                 </div>
 
-                <div className="p-6 flex items-center justify-start gap-4 group hover:bg-slate-50 transition-colors overflow-hidden relative">
-                    <div className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-500">
-                        <ArrowRight className="w-5 h-5" />
+                <div className="p-6 flex items-center justify-between group hover:bg-slate-50 transition-colors">
+                    <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center text-rose-500">
+                            <TrendingDown className="w-5 h-5" />
+                        </div>
+                        <div>
+                            <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Avg. Expense</div>
+                            <div className="text-lg font-bold text-slate-700">{formatCurrency(avgExpense)} <span className="text-xs font-normal text-slate-400">/ period</span></div>
+                        </div>
                     </div>
-                    <div>
-                        <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Prediction</div>
-                        <div className="text-sm font-semibold text-slate-600">
-                            {isPositive
-                                ? "On track for a wealthy year! 🚀"
-                                : "Time to tighten the belt! 🛑"
-                            }
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100 border-t border-slate-100">
+                <div className="p-6 flex items-center justify-between group hover:bg-slate-50 transition-colors">
+                    <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-500">
+                            <TrendingUp className="w-5 h-5" />
+                        </div>
+                        <div>
+                            <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Median Income</div>
+                            <div className="text-lg font-bold text-slate-700">{formatCurrency(medianIncome)} <span className="text-xs font-normal text-slate-400">/ period</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="p-6 flex items-center justify-between group hover:bg-slate-50 transition-colors">
+                    <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-500">
+                            <Wallet className="w-5 h-5" />
+                        </div>
+                        <div>
+                            <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Top Period</div>
+                            <div className="text-lg font-bold text-blue-600 flex items-center gap-1">
+                                {maxNet > 0 && '+'}
+                                {formatCurrency(maxNet)}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="p-6 flex items-center justify-between group hover:bg-slate-50 transition-colors">
+                    <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center text-rose-500">
+                            <TrendingDown className="w-5 h-5" />
+                        </div>
+                        <div>
+                            <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Median Expense</div>
+                            <div className="text-lg font-bold text-slate-700">{formatCurrency(medianExpense)} <span className="text-xs font-normal text-slate-400">/ period</span></div>
                         </div>
                     </div>
                 </div>

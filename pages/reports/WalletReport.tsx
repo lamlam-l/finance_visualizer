@@ -81,7 +81,21 @@ const WalletReport: React.FC = () => {
         );
     }
 
-    const currentWalletName = filters.selectedWallet === 'all' ? 'All Wallets' : filters.selectedWallet;
+    const isAllSelected = filters.selectedWallet === 'all' ||
+        (Array.isArray(filters.selectedWallet) && filters.selectedWallet.includes('all'));
+
+    let currentWalletName = 'All Wallets';
+    if (!isAllSelected) {
+        if (Array.isArray(filters.selectedWallet)) {
+            if (filters.selectedWallet.length === 1) {
+                currentWalletName = filters.selectedWallet[0];
+            } else {
+                currentWalletName = `${filters.selectedWallet.length} Wallets`;
+            }
+        } else {
+            currentWalletName = filters.selectedWallet;
+        }
+    }
 
     return (
         <div className="space-y-6 animate-fade-in pb-8">
